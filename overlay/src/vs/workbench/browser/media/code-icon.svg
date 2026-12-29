@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="86 86 340 340" role="img" aria-label="Karam">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d212b"/><stop offset="1" stop-color="#0b0c0f"/></linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#c9c5bb"/></linearGradient>
+    <linearGradient id="up" gradientUnits="userSpaceOnUse" x1="427" y1="112" x2="210" y2="290"><stop offset="0" stop-color="#ffd98f"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+    <linearGradient id="low" gradientUnits="userSpaceOnUse" x1="210" y1="230" x2="427" y2="400"><stop offset="0" stop-color="#a9600a"/><stop offset="1" stop-color="#e2931f"/></linearGradient>
+    <linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="263" y1="285" x2="293" y2="315"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="joint" gradientUnits="userSpaceOnUse" x1="155" y1="0" x2="183" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g transform="translate(24 0)">
+    <g transform="translate(-48 0)">
+    <path d="M185 256L234 207L427 400H329Z" fill="url(#low)" stroke="url(#low)" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M287 252L433 398L329 406L229 309Z" fill="url(#sh)"/>
+    <path d="M329 112H427L234 305L185 256Z" fill="url(#up)" stroke="url(#up)" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <path d="M155 229.5L183 201.5V310.5L155 282.5Z" fill="url(#joint)"/>
+    <rect x="79" y="106" width="76" height="300" rx="12" fill="url(#ink)"/>
+  </g></svg>

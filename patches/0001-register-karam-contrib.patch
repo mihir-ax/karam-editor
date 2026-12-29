@@ -1,0 +1,12 @@
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -519,5 +519,8 @@ import './contrib/aiToolUsage/browser/aiToolUsage.contribution.js';
+ 
+ // Opener
+ import './contrib/opener/browser/opener.contribution.js';
++
++// Karam
++import './contrib/karam/browser/karam.contribution.js';
+ 
+ //#endregion

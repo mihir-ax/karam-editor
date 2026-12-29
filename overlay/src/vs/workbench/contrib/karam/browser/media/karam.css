@@ -1,0 +1,315 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) mihir-ax. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+/* Karam palette from user design: dark #0b0c0f, ink #e9e6df, dim #6d727e, amber #f2a93b */
+.karam-layer {
+	--karam-bg: #0b0c0f;
+	--karam-ink: #e9e6df;
+	--karam-dim: #6d727e;
+	--karam-amber: #f2a93b;
+
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient(ellipse at 50% 45%, #14161c, var(--karam-bg) 70%);
+	color: var(--karam-ink);
+	font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	user-select: none;
+	-webkit-app-region: no-drag;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.karam-layer.karam-on {
+	opacity: 1;
+	visibility: visible;
+}
+
+.karam-word {
+	width: min(84vw, 720px);
+	height: auto;
+	overflow: visible;
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.karam-hint {
+	position: absolute;
+	bottom: 22px;
+	color: var(--karam-dim);
+	font-size: 11px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+/* Intro */
+.karam-intro {
+	cursor: pointer;
+}
+
+.karam-intro .karam-ink {
+	stroke: var(--karam-ink);
+	stroke-width: 7;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	opacity: 0;
+}
+
+.karam-intro.karam-on .karam-ink {
+	animation: karam-write 3.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.4s forwards;
+}
+
+.karam-intro .karam-rule {
+	width: 120px;
+	height: 2px;
+	margin-top: 18px;
+	background: linear-gradient(90deg, #a9600a, #f2a93b, #ffd98f);
+	border-radius: 2px;
+	transform: scaleX(0);
+	transform-origin: center center;
+}
+
+.karam-intro.karam-on .karam-rule {
+	animation: karam-rule 0.9s ease 3.4s forwards;
+}
+
+.karam-intro .karam-line {
+	margin-top: 16px;
+	padding: 0 24px;
+	text-align: center;
+	color: var(--karam-dim);
+	letter-spacing: 0.08em;
+	font: 14px/1.6 ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+	opacity: 0;
+}
+
+.karam-intro.karam-on .karam-line {
+	animation: karam-fade 1s ease 3.8s forwards;
+}
+
+/* Screensaver */
+.karam-saver {
+	cursor: none;
+}
+
+.karam-drift {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.karam-saver.karam-on .karam-drift {
+	animation: karam-drift 24s ease-in-out infinite;
+}
+
+.karam-saver .karam-base {
+	stroke: #343945;
+	stroke-width: 6;
+}
+
+.karam-saver .karam-glow {
+	stroke: var(--karam-amber);
+	stroke-width: 6;
+	stroke-dasharray: 0.22 0.78;
+}
+
+.karam-saver.karam-on .karam-glow {
+	animation: karam-flow 5.5s linear infinite;
+}
+
+.karam-saver .karam-halo {
+	stroke: var(--karam-amber);
+	stroke-width: 18;
+	opacity: 0.13;
+	stroke-dasharray: 0.22 0.78;
+}
+
+.karam-saver.karam-on .karam-halo {
+	animation: karam-flow 5.5s linear infinite;
+}
+
+.karam-quote {
+	min-height: 4.8em;
+	max-width: 84vw;
+	margin-top: 26px;
+	padding: 0 24px;
+	text-align: center;
+	color: var(--karam-dim);
+	font: 14px/1.6 ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+	transition: opacity 0.8s ease;
+}
+
+.karam-by {
+	position: absolute;
+	bottom: 9vh;
+	display: flex;
+	font: 300 16px/1 ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+	letter-spacing: 0.3em;
+	color: var(--karam-ink);
+}
+
+.karam-by i {
+	font-style: normal;
+	white-space: pre;
+	opacity: 0.35;
+}
+
+.karam-saver.karam-on .karam-by i {
+	animation: karam-wave 3.6s ease-in-out infinite;
+	animation-delay: calc(var(--n) * 0.14s);
+}
+
+/* Top-bar button placed beside the menu bar */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button {
+	order: 3;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	height: 22px;
+	margin: auto 4px auto 6px;
+	padding: 0 7px;
+	border: 1px solid #f2a93b55;
+	border-radius: 6px;
+	background: transparent;
+	color: #f2a93b;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	cursor: pointer;
+	z-index: 2500;
+	flex-shrink: 0;
+	-webkit-app-region: no-drag;
+	transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:hover,
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:focus-visible {
+	background: rgba(242, 169, 59, 0.12);
+	outline: none;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:active {
+	transform: scale(0.95);
+}
+
+.karam-btn-icon {
+	display: block;
+	flex-shrink: 0;
+}
+
+/* Welcome page heading gradient matching the Karam logo gold/yellow palette */
+.monaco-workbench .part.editor > .content .gettingStartedContainer .gettingStartedCategoriesContainer > .header > .product-name {
+	display: inline-block;
+	width: fit-content;
+	background: linear-gradient(120deg, #fbf9f4 0%, #ffd98f 52%, #f2a93b 82%, #e2931f 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+@keyframes karam-write {
+	0% {
+		stroke-dashoffset: 1;
+		opacity: 0;
+	}
+	1% {
+		opacity: 1;
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+}
+
+@keyframes karam-rule {
+	to {
+		transform: scaleX(1);
+	}
+}
+
+@keyframes karam-fade {
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes karam-flow {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes karam-drift {
+	0%, 100% {
+		transform: translate3d(0, 0, 0);
+	}
+	25% {
+		transform: translate3d(18px, -14px, 0);
+	}
+	50% {
+		transform: translate3d(0, -22px, 0);
+	}
+	75% {
+		transform: translate3d(-18px, -8px, 0);
+	}
+}
+
+@keyframes karam-wave {
+	0%, 60%, 100% {
+		opacity: 0.35;
+		transform: translate3d(0, 0, 0);
+	}
+	30% {
+		opacity: 1;
+		transform: translate3d(0, -4px, 0);
+		color: var(--karam-amber);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.karam-layer,
+	.karam-quote {
+		transition: none !important;
+	}
+
+	.karam-intro .karam-ink,
+	.karam-intro .karam-rule,
+	.karam-intro .karam-line,
+	.karam-saver .karam-drift,
+	.karam-saver .karam-glow,
+	.karam-saver .karam-halo,
+	.karam-saver .karam-by i {
+		animation: none !important;
+	}
+
+	.karam-intro .karam-ink {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+
+	.karam-intro .karam-rule {
+		transform: scaleX(1);
+	}
+
+	.karam-intro .karam-line {
+		opacity: 1;
+	}
+
+	.karam-by i {
+		opacity: 0.85;
+	}
+}

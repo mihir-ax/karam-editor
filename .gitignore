@@ -1,0 +1,5 @@
+# Upstream disposable VS Code clone
+vscode/
+# Packaged build outputs outside clone
+VSCode-linux-x64/
+*.rpm

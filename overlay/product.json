@@ -1,0 +1,111 @@
+{
+	"nameShort": "Karam",
+	"nameLong": "Karam",
+	"applicationName": "karam",
+	"dataFolderName": ".karam",
+	"sharedDataFolderName": ".karam-shared",
+	"win32MutexName": "karam",
+	"licenseName": "MIT",
+	"licenseUrl": "https://opensource.org/licenses/MIT",
+	"serverLicenseUrl": "https://opensource.org/licenses/MIT",
+	"serverGreeting": [],
+	"serverLicense": [],
+	"serverLicensePrompt": "",
+	"serverApplicationName": "karam-server",
+	"serverDataFolderName": ".karam-server",
+	"tunnelApplicationName": "karam-tunnel",
+	"win32DirName": "Karam",
+	"win32NameVersion": "Karam",
+	"win32RegValueName": "Karam",
+	"win32x64AppId": "{{8A7B3E2D-1C4F-4E9A-B2D5-6F8E1A3C5B70}",
+	"win32arm64AppId": "{{9B8C4F3E-2D5A-4F0B-C3E6-7A9F2B4D6C81}",
+	"win32x64UserAppId": "{{0C9D5A4F-3E6B-4A1C-D4F7-8B0A3C5E7D92}",
+	"win32arm64UserAppId": "{{1D0E6B5A-4F7C-4B2D-E5A8-9C1B4D6F8E03}",
+	"win32AppUserModelId": "mihir-ax.Karam",
+	"win32ShellNameShort": "&Karam",
+	"win32TunnelServiceMutex": "karam-tunnelservice",
+	"win32TunnelMutex": "karam-tunnel",
+	"darwinBundleIdentifier": "io.github.mihirax.karam",
+	"darwinProfileUUID": "E3A1C9F0-7B2D-4E58-9A41-2C6F8D0E4B17",
+	"darwinProfilePayloadUUID": "F4B2D0A1-8C3E-4F69-AB52-3D7A9E1F5C28",
+	"linuxDesktopName": "io.github.mihirax.Karam",
+	"linuxIconName": "karam",
+	"licenseFileName": "LICENSE.txt",
+	"reportIssueUrl": "",
+	"nodejsArtifactFeed": "",
+	"electronArtifactFeed": "",
+	"urlProtocol": "karam",
+	"enableTelemetry": false,
+	"extensionsGallery": {
+		"serviceUrl": "https://open-vsx.org/vscode/gallery",
+		"itemUrl": "https://open-vsx.org/vscode/item",
+		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}"
+	},
+	"builtInExtensions": [],
+	"trustedExtensionAuthAccess": {},
+	"builtInExtensionsEnabledWithAutoUpdates": [],
+	"sessionsWindowAllowedExtensions": [],
+	"onboardingKeymaps": [
+		{
+			"id": "default",
+			"label": "Karam Default",
+			"description": "Default keyboard mapping"
+		},
+		{
+			"id": "vim",
+			"label": "Vim",
+			"extensionId": "vscodevim.vim",
+			"description": "Vim modal editing"
+		},
+		{
+			"id": "intellij",
+			"label": "IntelliJ / JetBrains",
+			"extensionId": "k--kato.intellij-idea-keybindings",
+			"description": "Keyboard mapping from IntelliJ IDEA"
+		},
+		{
+			"id": "eclipse",
+			"label": "Eclipse",
+			"extensionId": "alphabotsec.vscode-eclipse-keybindings",
+			"description": "Keyboard mapping from Eclipse"
+		}
+	],
+	"onboardingThemes": [
+		{
+			"id": "dark-2026",
+			"label": "Dark 2026",
+			"themeId": "Dark 2026",
+			"type": "dark"
+		},
+		{
+			"id": "hc-dark",
+			"label": "Dark High Contrast",
+			"themeId": "Default High Contrast",
+			"type": "hcDark"
+		},
+		{
+			"id": "solarized-dark",
+			"label": "Solarized Dark",
+			"themeId": "Solarized Dark",
+			"type": "dark"
+		},
+		{
+			"id": "light-2026",
+			"label": "Light 2026",
+			"themeId": "Light 2026",
+			"type": "light"
+		},
+		{
+			"id": "hc-light",
+			"label": "Light High Contrast",
+			"themeId": "Default High Contrast Light",
+			"type": "hcLight"
+		},
+		{
+			"id": "solarized-light",
+			"label": "Solarized Light",
+			"themeId": "Solarized Light",
+			"type": "light"
+		}
+	]
+}

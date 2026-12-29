@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+	<id>@@NAME@@.desktop</id>
+	<metadata_license>@@LICENSE@@</metadata_license>
+	<project_license>@@LICENSE@@</project_license>
+	<name>@@NAME_LONG@@</name>
+	<summary>Karam — a minimal, dark code editor by mihir-ax.</summary>
+	<description>
+		<p>Karam is a custom open-source code editor built by mihir-ax using Open VSX for extensions and zero telemetry.</p>
+	</description>
+</component>
