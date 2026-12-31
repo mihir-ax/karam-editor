@@ -167,39 +167,52 @@
 	animation-delay: calc(var(--n) * 0.14s);
 }
 
-/* Top-bar button placed beside the menu bar */
+/* Native-styled top-bar screensaver button beside the menu bar */
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button {
 	order: 3;
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 4px;
+	width: 26px;
 	height: 22px;
-	margin: auto 4px auto 6px;
-	padding: 0 7px;
-	border: 1px solid #f2a93b55;
-	border-radius: 6px;
+	margin: auto 4px auto 8px;
+	padding: 0;
+	border: none;
+	border-radius: 5px;
 	background: transparent;
-	color: #f2a93b;
-	font-size: 11px;
-	font-weight: 500;
-	letter-spacing: 0.02em;
+	color: var(--vscode-titleBar-activeForeground, #e9e6df);
+	opacity: 0.68;
 	line-height: 1;
 	cursor: pointer;
 	z-index: 2500;
 	flex-shrink: 0;
 	-webkit-app-region: no-drag;
-	transition: opacity 160ms ease, transform 160ms ease;
+	transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button::before {
+	content: '';
+	position: absolute;
+	left: -5px;
+	top: 5px;
+	bottom: 5px;
+	width: 1px;
+	background: var(--vscode-titleBar-activeForeground, #e9e6df);
+	opacity: 0.18;
+	pointer-events: none;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:hover,
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:focus-visible {
-	background: rgba(242, 169, 59, 0.12);
+	background: var(--vscode-menubar-selectionBackground, var(--vscode-toolbar-hoverBackground, rgba(255, 255, 255, 0.08)));
+	color: #f2a93b;
+	opacity: 1;
 	outline: none;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .karam-screensaver-button:active {
-	transform: scale(0.95);
+	transform: scale(0.94);
 }
 
 .karam-btn-icon {

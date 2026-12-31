@@ -165,17 +165,35 @@ export function createKaramWordmarkSvg(doc: Document, mode: 'intro' | 'screensav
 
 export function createKaramButtonIconSvg(doc: Document): SVGSVGElement {
 	const svg = doc.createElementNS(SVG_NS, 'svg');
-	svg.setAttribute('viewBox', '0 0 16 16');
+	svg.setAttribute('viewBox', '86 86 340 340');
 	svg.setAttribute('width', '13');
 	svg.setAttribute('height', '13');
-	svg.setAttribute('fill', 'none');
+	svg.setAttribute('fill', 'currentColor');
 	svg.setAttribute('aria-hidden', 'true');
 	svg.classList.add('karam-btn-icon');
 
-	// Crisp 4-point sparkle matching "✦" from the user's design
-	const star = doc.createElementNS(SVG_NS, 'path');
-	star.setAttribute('d', 'M8 1.5 L9.6 6.4 L14.5 8 L9.6 9.6 L8 14.5 L6.4 9.6 L1.5 8 L6.4 6.4 Z');
-	star.setAttribute('fill', 'currentColor');
-	svg.appendChild(star);
+	// Native Karam geometric "K" monogram matching the editor watermark and logo
+	const group = doc.createElementNS(SVG_NS, 'g');
+	group.setAttribute('transform', 'translate(24 0)');
+
+	const stem = doc.createElementNS(SVG_NS, 'rect');
+	stem.setAttribute('x', '79');
+	stem.setAttribute('y', '106');
+	stem.setAttribute('width', '76');
+	stem.setAttribute('height', '300');
+	stem.setAttribute('rx', '12');
+
+	const upper = doc.createElementNS(SVG_NS, 'path');
+	upper.setAttribute('fill-opacity', '0.88');
+	upper.setAttribute('d', 'M165 228L281 112H379L186 305L165 284Z');
+
+	const lower = doc.createElementNS(SVG_NS, 'path');
+	lower.setAttribute('fill-opacity', '0.68');
+	lower.setAttribute('d', 'M242 263L379 400H281L193 312Z');
+
+	group.appendChild(stem);
+	group.appendChild(upper);
+	group.appendChild(lower);
+	svg.appendChild(group);
 	return svg;
 }
