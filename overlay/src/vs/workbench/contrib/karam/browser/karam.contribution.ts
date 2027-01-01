@@ -10,7 +10,7 @@ import { Disposable, DisposableStore } from '../../../../base/common/lifecycle.j
 import { localize, localize2 } from '../../../../nls.js';
 import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { IConfigurationRegistry, Extensions as ConfigurationExtensions } from '../../../../platform/configuration/common/configurationRegistry.js';
-import { IExtensionGalleryService, IExtensionManagementService } from '../../../../platform/extensionManagement/common/extensionManagement.js';
+import { IExtensionGalleryService } from '../../../../platform/extensionManagement/common/extensionManagement.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '../../../../platform/keybinding/common/keybindingsRegistry.js';
@@ -18,6 +18,7 @@ import { Registry } from '../../../../platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
 import { IUserDataProfilesService } from '../../../../platform/userDataProfile/common/userDataProfile.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { IWorkbenchExtensionManagementService } from '../../../services/extensionManagement/common/extensionManagement.js';
 import { IHostService } from '../../../services/host/browser/host.js';
 import { IPathService } from '../../../services/path/common/pathService.js';
 import { createKaramButtonIconSvg, createKaramWordmarkSvg, KARAM_LINES } from './karamSvg.js';
@@ -292,7 +293,7 @@ export class KaramContribution extends Disposable {
 		@IPathService pathService: IPathService,
 		@IUserDataProfilesService userDataProfilesService: IUserDataProfilesService,
 		@IExtensionGalleryService extensionGalleryService: IExtensionGalleryService,
-		@IExtensionManagementService extensionManagementService: IExtensionManagementService,
+		@IWorkbenchExtensionManagementService extensionManagementService: IWorkbenchExtensionManagementService,
 		@IHostService hostService: IHostService,
 	) {
 		super();
@@ -480,7 +481,7 @@ registerAction2(class KaramOpenSetupAction extends Action2 {
 				pathService: accessor.get(IPathService),
 				userDataProfilesService: accessor.get(IUserDataProfilesService),
 				extensionGalleryService: accessor.get(IExtensionGalleryService),
-				extensionManagementService: accessor.get(IExtensionManagementService),
+				extensionManagementService: accessor.get(IWorkbenchExtensionManagementService),
 				hostService: accessor.get(IHostService),
 			});
 		}
@@ -505,7 +506,7 @@ registerAction2(class KaramInstallDefaultExtensionsAction extends Action2 {
 				pathService: accessor.get(IPathService),
 				userDataProfilesService: accessor.get(IUserDataProfilesService),
 				extensionGalleryService: accessor.get(IExtensionGalleryService),
-				extensionManagementService: accessor.get(IExtensionManagementService),
+				extensionManagementService: accessor.get(IWorkbenchExtensionManagementService),
 				hostService: accessor.get(IHostService),
 			});
 		}

@@ -332,11 +332,11 @@
 	}
 }
 
-/* First-open setup modal */
+/* First-open setup modal (kept below VS Code dialog z-index: 2575 so trust prompts appear on top) */
 .karam-setup-backdrop {
 	position: fixed;
 	inset: 0;
-	z-index: 99990;
+	z-index: 2500;
 	display: flex;
 	align-items: center;
 	justify-content: center;

@@ -10,11 +10,12 @@ import { isMacintosh, isWindows } from '../../../../base/common/platform.js';
 import { joinPath } from '../../../../base/common/resources.js';
 import { URI } from '../../../../base/common/uri.js';
 import { localize } from '../../../../nls.js';
-import { IExtensionGalleryService, IExtensionManagementService } from '../../../../platform/extensionManagement/common/extensionManagement.js';
+import { IExtensionGalleryService, IGalleryExtension } from '../../../../platform/extensionManagement/common/extensionManagement.js';
 import { ExtensionType } from '../../../../platform/extensions/common/extensions.js';
 import { IFileService } from '../../../../platform/files/common/files.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
 import { IUserDataProfilesService } from '../../../../platform/userDataProfile/common/userDataProfile.js';
+import { IWorkbenchExtensionManagementService } from '../../../services/extensionManagement/common/extensionManagement.js';
 import { IHostService } from '../../../services/host/browser/host.js';
 import { IPathService } from '../../../services/path/common/pathService.js';
 
@@ -68,7 +69,7 @@ export interface IKaramSetupServices {
 	readonly pathService: IPathService;
 	readonly userDataProfilesService: IUserDataProfilesService;
 	readonly extensionGalleryService: IExtensionGalleryService;
-	readonly extensionManagementService: IExtensionManagementService;
+	readonly extensionManagementService: IWorkbenchExtensionManagementService;
 	readonly hostService: IHostService;
 }
 
@@ -77,6 +78,7 @@ interface IInstallSummary {
 	skipped: number;
 	unavailable: string[];
 	failed: string[];
+	cancelled?: boolean;
 }
 
 function getVsCodeUserDir(home: URI): URI {
@@ -133,26 +135,49 @@ export async function installExtensionsFromOpenVsx(
 		return summary;
 	}
 
-	for (let i = 0; i < toInstall.length; i++) {
-		const id = toInstall[i];
-		onProgress?.(localize('karam.setup.installingOne', "Installing ({0}/{1}): {2}", i + 1, toInstall.length, id));
-		try {
-			const results = await services.extensionGalleryService.getExtensions([{ id }], CancellationToken.None);
-			if (!results.length) {
-				summary.unavailable.push(id);
-				continue;
-			}
-			await services.extensionManagementService.installFromGallery(results[0], { isMachineScoped: false });
-			summary.installed++;
-		} catch {
-			summary.failed.push(id);
+	onProgress?.(localize('karam.setup.fetching', "Looking up {0} extensions on Open VSX...", toInstall.length));
+	let found: IGalleryExtension[] = [];
+	try {
+		found = await services.extensionGalleryService.getExtensions(toInstall.map(id => ({ id })), CancellationToken.None);
+	} catch {
+		summary.failed.push(...toInstall);
+		return summary;
+	}
+
+	const foundIds = new Set(found.map(ext => ext.identifier.id.toLowerCase()));
+	for (const id of toInstall) {
+		if (!foundIds.has(id)) {
+			summary.unavailable.push(id);
 		}
+	}
+
+	if (found.length === 0) {
+		return summary;
+	}
+
+	onProgress?.(localize('karam.setup.installingBatch', "Installing {0} extensions from Open VSX (approve publisher trust prompt if shown)...", found.length));
+	try {
+		const results = await services.extensionManagementService.installGalleryExtensions(
+			found.map(extension => ({ extension, options: { isMachineScoped: false } }))
+		);
+		for (const res of results) {
+			if (res.local && !res.error) {
+				summary.installed++;
+			} else {
+				summary.failed.push(res.identifier.id);
+			}
+		}
+	} catch {
+		summary.cancelled = true;
 	}
 
 	return summary;
 }
 
 function formatSummary(summary: IInstallSummary): string {
+	if (summary.cancelled) {
+		return localize('karam.setup.sumCancelled', "Install cancelled — you can install extensions anytime from Karam: Open Setup or Extensions view.");
+	}
 	const parts: string[] = [];
 	parts.push(localize('karam.setup.sumInstalled', "{0} installed", summary.installed));
 	if (summary.skipped > 0) {
@@ -318,7 +343,8 @@ export class KaramSetupController {
 				const summary = await installExtensionsFromOpenVsx(KARAM_DEFAULT_EXTENSIONS, this.services, msg => {
 					statusEl.textContent = msg;
 				});
-				showDoneState(localize('karam.setup.continueDone', "Ready! {0}", formatSummary(summary)), summary.installed > 0);
+				const msg = summary.cancelled ? formatSummary(summary) : localize('karam.setup.continueDone', "Ready! {0}", formatSummary(summary));
+				showDoneState(msg, summary.installed > 0);
 			}
 		);
 
@@ -481,7 +507,8 @@ export class KaramSetupController {
 			}
 		});
 
-		doc.body.appendChild(backdrop);
+		const container = doc.querySelector('.monaco-workbench') ?? doc.body;
+		container.appendChild(backdrop);
 		this.activeRoot = backdrop;
 		void backdrop.offsetWidth;
 		backdrop.classList.add('karam-setup-on');
@@ -492,7 +519,8 @@ export class KaramSetupController {
 			void installExtensionsFromOpenVsx(KARAM_DEFAULT_EXTENSIONS, this.services, msg => {
 				statusEl.textContent = msg;
 			}).then(summary => {
-				showDoneState(localize('karam.setup.defaultsDone', "Done! {0}", formatSummary(summary)), summary.installed > 0);
+				const msg = summary.cancelled ? formatSummary(summary) : localize('karam.setup.defaultsDone', "Done! {0}", formatSummary(summary));
+				showDoneState(msg, summary.installed > 0);
 			});
 		}
 	}
