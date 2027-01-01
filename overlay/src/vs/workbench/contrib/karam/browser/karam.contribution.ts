@@ -23,6 +23,7 @@ import { IHostService } from '../../../services/host/browser/host.js';
 import { IPathService } from '../../../services/path/common/pathService.js';
 import { createKaramButtonIconSvg, createKaramWordmarkSvg, KARAM_LINES } from './karamSvg.js';
 import { KaramSetupController, SETUP_DONE_KEY } from './karamSetup.js';
+import { KARAM_DEFAULT_SETTINGS } from './karamDefaultSettings.js';
 
 const INTRO_DAY_KEY = 'karam.introDay';
 const USED_LINES_KEY = 'karam.usedLines';
@@ -400,29 +401,7 @@ registerWorkbenchContribution2(KaramContribution.ID, KaramContribution, Workbenc
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerDefaultConfigurations([
 	{
-		overrides: {
-			// Window & menu bar
-			'window.menuBarVisibility': 'visible',
-			'window.customTitleBarVisibility': 'auto',
-
-			// Open VSX / local VSIX compatibility
-			'extensions.verifySignature': false,
-			'extensions.ignoreRecommendations': true,
-
-			// Clean, clutter-free & productive defaults (user-overridable in settings.json)
-			'chat.disableAIFeatures': true,
-			'chat.agent.enabled': false,
-			'workbench.secondarySideBar.defaultVisibility': 'hidden',
-			'workbench.tips.enabled': false,
-			'workbench.startupEditor': 'none',
-			'workbench.welcomePage.walkthroughs.openOnInstall': false,
-			'workbench.editor.enablePreview': false,
-			'editor.minimap.enabled': false,
-			'editor.scrollBeyondLastLine': false,
-			'editor.smoothScrolling': true,
-			'files.trimTrailingWhitespace': true,
-			'telemetry.telemetryLevel': 'off',
-		}
+		overrides: KARAM_DEFAULT_SETTINGS
 	}
 ]);
 

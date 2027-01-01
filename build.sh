@@ -69,8 +69,17 @@ case "${MODE}" in
 	rpm)
 		echo "==> Building Karam minified Linux x64 bundle..."
 		pnpm run gulp vscode-linux-x64-min
+		if [[ -d "${ROOT}/local-assets/extensions" ]]; then
+			echo "==> Bundling local system extensions..."
+			cp -r "${ROOT}/local-assets/extensions/"* "${ROOT}/VSCode-linux-x64/resources/app/extensions/"
+		fi
 		echo "==> Preparing RPM build root..."
 		pnpm run gulp vscode-linux-x64-prepare-rpm
+		if [[ -d "${ROOT}/local-assets/fonts" ]]; then
+			echo "==> Bundling local fonts into RPM..."
+			mkdir -p "${VSCODE_DIR}/.build/linux/rpm/x86_64/BUILD/usr/share/fonts/karam"
+			cp -f "${ROOT}/local-assets/fonts/"* "${VSCODE_DIR}/.build/linux/rpm/x86_64/BUILD/usr/share/fonts/karam/"
+		fi
 		echo "==> Packaging RPM..."
 		pnpm run gulp vscode-linux-x64-build-rpm
 		RPM_PATH="$(ls -t "${VSCODE_DIR}"/.build/linux/rpm/x86_64/karam-*.rpm 2>/dev/null | head -n 1 || true)"

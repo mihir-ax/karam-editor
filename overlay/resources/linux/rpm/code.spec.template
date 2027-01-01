@@ -46,14 +46,21 @@ cp -r usr/share/pixmaps/@@ICON@@.png %{buildroot}%{_datadir}/pixmaps
 # Shell completions
 cp usr/share/bash-completion/completions/%{name} %{buildroot}%{_datadir}/bash-completion/completions/%{name}
 cp usr/share/zsh/site-functions/_%{name} %{buildroot}%{_datadir}/zsh/site-functions/_%{name}
+# Optional bundled fonts (Dank Mono, VictorMono NF, Maple Mono, Ioskeley Mono NL, JetBrains Mono)
+mkdir -p %{buildroot}%{_datadir}/fonts/karam
+if [ -d usr/share/fonts/karam ]; then
+	cp -r usr/share/fonts/karam/* %{buildroot}%{_datadir}/fonts/karam/
+fi
 
 %post
 update-desktop-database &> /dev/null || :
 update-mime-database %{_datadir}/mime &> /dev/null || :
+fc-cache -f %{_datadir}/fonts/karam &> /dev/null || :
 
 %postun
 update-desktop-database &> /dev/null || :
 update-mime-database %{_datadir}/mime &> /dev/null || :
+fc-cache -f %{_datadir}/fonts/karam &> /dev/null || :
 
 %files
 %defattr(-,root,root)
@@ -68,3 +75,4 @@ update-mime-database %{_datadir}/mime &> /dev/null || :
 %{_datadir}/pixmaps/@@ICON@@.png
 %{_datadir}/bash-completion/completions/%{name}
 %{_datadir}/zsh/site-functions/_%{name}
+%{_datadir}/fonts/karam/

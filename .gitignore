@@ -2,4 +2,8 @@
 vscode/
 # Packaged build outputs outside clone
 VSCode-linux-x64/
+vscode-reh-linux-x64/
 *.rpm
+*.tar.gz
+# Local user assets (fonts/VSIX) not pushed to public GitHub
+local-assets/
