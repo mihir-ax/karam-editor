@@ -42,6 +42,18 @@
 		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}"
 	},
 	"builtInExtensions": [],
+	"serverDownloadUrlTemplate": "https://github.com/mihir-ax/karam-editor/releases/download/v${version}-fix3/karam-reh-${os}-${arch}-${version}.tar.gz",
+	"extensionEnabledApiProposals": {
+		"remote-oss.remote-containers": [
+			"resolvers",
+			"tunnels",
+			"workspaceTrust",
+			"terminalDimensions",
+			"contribEditSessions",
+			"contribViewsRemote",
+			"contribRemoteHelp"
+		]
+	},
 	"trustedExtensionAuthAccess": {},
 	"builtInExtensionsEnabledWithAutoUpdates": [],
 	"sessionsWindowAllowedExtensions": [],

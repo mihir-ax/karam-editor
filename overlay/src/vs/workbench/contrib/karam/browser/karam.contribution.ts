@@ -10,12 +10,18 @@ import { Disposable, DisposableStore } from '../../../../base/common/lifecycle.j
 import { localize, localize2 } from '../../../../nls.js';
 import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { IConfigurationRegistry, Extensions as ConfigurationExtensions } from '../../../../platform/configuration/common/configurationRegistry.js';
+import { IExtensionGalleryService, IExtensionManagementService } from '../../../../platform/extensionManagement/common/extensionManagement.js';
+import { IFileService } from '../../../../platform/files/common/files.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '../../../../platform/keybinding/common/keybindingsRegistry.js';
 import { Registry } from '../../../../platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
+import { IUserDataProfilesService } from '../../../../platform/userDataProfile/common/userDataProfile.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { IHostService } from '../../../services/host/browser/host.js';
+import { IPathService } from '../../../services/path/common/pathService.js';
 import { createKaramButtonIconSvg, createKaramWordmarkSvg, KARAM_LINES } from './karamSvg.js';
+import { KaramSetupController, SETUP_DONE_KEY } from './karamSetup.js';
 
 const INTRO_DAY_KEY = 'karam.introDay';
 const USED_LINES_KEY = 'karam.usedLines';
@@ -25,6 +31,7 @@ const QUOTE_SWAP_MS = 800;
 const OVERLAY_FADE_MS = 720;
 
 let activeOverlayController: KaramOverlayController | undefined;
+let activeSetupController: KaramSetupController | undefined;
 
 class KaramOverlayController {
 	private activeRoot: HTMLElement | undefined;
@@ -66,9 +73,10 @@ class KaramOverlayController {
 		return this.lastLine;
 	}
 
-	showIntro(markToday: boolean): void {
+	showIntro(markToday: boolean, onClosed?: () => void): void {
 		const doc = mainWindow.document;
 		if (!doc.body) {
+			onClosed?.();
 			return;
 		}
 
@@ -102,9 +110,15 @@ class KaramOverlayController {
 		hint.textContent = localize('karam.intro.skipHint', "tap or Esc to skip");
 		root.appendChild(hint);
 
+		let ended = false;
 		const endIntro = () => {
+			if (ended) {
+				return;
+			}
+			ended = true;
 			this.storageService.store(INTRO_DAY_KEY, new Date().toDateString(), StorageScope.APPLICATION, StorageTarget.MACHINE);
 			this.fadeOutAndClose();
+			onClosed?.();
 		};
 
 		const onKeyDown = (e: KeyboardEvent) => {
@@ -269,20 +283,42 @@ export class KaramContribution extends Disposable {
 	public static readonly ID = 'workbench.contrib.karam';
 
 	private readonly controller: KaramOverlayController;
+	private readonly setupController: KaramSetupController;
 	private titlebarButton: HTMLButtonElement | undefined;
 
 	constructor(
 		@IStorageService private readonly storageService: IStorageService,
+		@IFileService fileService: IFileService,
+		@IPathService pathService: IPathService,
+		@IUserDataProfilesService userDataProfilesService: IUserDataProfilesService,
+		@IExtensionGalleryService extensionGalleryService: IExtensionGalleryService,
+		@IExtensionManagementService extensionManagementService: IExtensionManagementService,
+		@IHostService hostService: IHostService,
 	) {
 		super();
 
 		this.controller = new KaramOverlayController(this.storageService);
 		activeOverlayController = this.controller;
+		this.setupController = new KaramSetupController({
+			storageService: this.storageService,
+			fileService,
+			pathService,
+			userDataProfilesService,
+			extensionGalleryService,
+			extensionManagementService,
+			hostService,
+		});
+		activeSetupController = this.setupController;
+
 		this._register({
 			dispose: () => {
 				this.controller.closeImmediate();
+				this.setupController.close();
 				if (activeOverlayController === this.controller) {
 					activeOverlayController = undefined;
+				}
+				if (activeSetupController === this.setupController) {
+					activeSetupController = undefined;
 				}
 			}
 		});
@@ -292,8 +328,12 @@ export class KaramContribution extends Disposable {
 
 		const today = new Date().toDateString();
 		const seenDay = this.storageService.get(INTRO_DAY_KEY, StorageScope.APPLICATION);
+		const needsSetup = !this.storageService.getBoolean(SETUP_DONE_KEY, StorageScope.APPLICATION, false);
+
 		if (seenDay !== today) {
-			this.controller.showIntro(true);
+			this.controller.showIntro(true, needsSetup ? () => this.setupController.show() : undefined);
+		} else if (needsSetup) {
+			this.setupController.show();
 		}
 	}
 
@@ -420,5 +460,55 @@ registerAction2(class KaramReplayIntroAction extends Action2 {
 			activeOverlayController = new KaramOverlayController(accessor.get(IStorageService));
 		}
 		activeOverlayController.showIntro(false);
+	}
+});
+
+registerAction2(class KaramOpenSetupAction extends Action2 {
+	constructor() {
+		super({
+			id: 'karam.openSetup',
+			title: localize2('karam.action.openSetup', "Karam: Open Setup"),
+			f1: true,
+		});
+	}
+
+	run(accessor: ServicesAccessor): void {
+		if (!activeSetupController) {
+			activeSetupController = new KaramSetupController({
+				storageService: accessor.get(IStorageService),
+				fileService: accessor.get(IFileService),
+				pathService: accessor.get(IPathService),
+				userDataProfilesService: accessor.get(IUserDataProfilesService),
+				extensionGalleryService: accessor.get(IExtensionGalleryService),
+				extensionManagementService: accessor.get(IExtensionManagementService),
+				hostService: accessor.get(IHostService),
+			});
+		}
+		activeSetupController.show();
+	}
+});
+
+registerAction2(class KaramInstallDefaultExtensionsAction extends Action2 {
+	constructor() {
+		super({
+			id: 'karam.installDefaultExtensions',
+			title: localize2('karam.action.installDefaultExtensions', "Karam: Install Default Extensions"),
+			f1: true,
+		});
+	}
+
+	run(accessor: ServicesAccessor): void {
+		if (!activeSetupController) {
+			activeSetupController = new KaramSetupController({
+				storageService: accessor.get(IStorageService),
+				fileService: accessor.get(IFileService),
+				pathService: accessor.get(IPathService),
+				userDataProfilesService: accessor.get(IUserDataProfilesService),
+				extensionGalleryService: accessor.get(IExtensionGalleryService),
+				extensionManagementService: accessor.get(IExtensionManagementService),
+				hostService: accessor.get(IHostService),
+			});
+		}
+		activeSetupController.showAndInstallDefaults();
 	}
 });

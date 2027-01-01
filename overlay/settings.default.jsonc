@@ -1,0 +1,117 @@
+{
+	// =========================================================================
+	// Karam Default Settings Reference
+	// =========================================================================
+	// Ye sab settings Karam me default se applied hoti hain (registerDefaultConfigurations).
+	// Tum apni ~/.config/Karam/User/settings.json me kisi bhi key ko override kar sakte ho.
+	// Har key ke saath uska kaam (use) aur allowed values neeche likhe hain.
+	// =========================================================================
+
+	// -------------------------------------------------------------------------
+	// 1. Window & Menu Bar
+	// -------------------------------------------------------------------------
+
+	// Use: Top menu bar (File, Edit, Selection, View, ...) kab dikhega.
+	// Allowed values:
+	//   "visible"  -> Hamesha dikhega, fullscreen me bhi (Karam default)
+	//   "classic"  -> Normal me dikhega, fullscreen me hide ho jayega
+	//   "toggle"   -> Chhupa rahega, Alt dabane pe dikhega
+	//   "hidden"   -> Hamesha chhupa rahega
+	//   "compact"  -> Menu ek chhote button me simat jayega
+	"window.menuBarVisibility": "visible",
+
+	// Use: Custom title bar (search bar + Karam screensaver button) kab dikhe.
+	// Allowed values:
+	//   "auto"     -> Normal & fullscreen dono me smart auto (Karam default)
+	//   "windowed" -> Fullscreen me custom title bar hide
+	//   "never"    -> Custom title bar band (sirf window.titleBarStyle: "native" ke saath)
+	"window.customTitleBarVisibility": "auto",
+
+	// -------------------------------------------------------------------------
+	// 2. Extensions (Open VSX & Local VSIX)
+	// -------------------------------------------------------------------------
+
+	// Use: Extension install karte waqt Microsoft signature check kare ya nahi.
+	// Open VSX aur local .vsix installs Microsoft-signed nahi hote, isliye false.
+	// Allowed values: true | false (Karam default: false)
+	"extensions.verifySignature": false,
+
+	// Use: Automatic "We recommend installing ..." popups band karta hai.
+	// Allowed values: true | false (Karam default: true)
+	"extensions.ignoreRecommendations": true,
+
+	// -------------------------------------------------------------------------
+	// 3. AI / Chat / Clutter Removal
+	// -------------------------------------------------------------------------
+
+	// Use: Built-in Copilot/AI chat, inline AI suggestions, aur AI UI buttons completely hide/disable karta hai.
+	// Allowed values: true | false (Karam default: true)
+	"chat.disableAIFeatures": true,
+
+	// Use: Built-in AI Agent mode band rakhta hai.
+	// Allowed values: true | false (Karam default: false)
+	"chat.agent.enabled": false,
+
+	// Use: Right-side secondary sidebar (jisme Chat panel khulta tha) default me band rakhta hai.
+	// Allowed values:
+	//   "hidden"               -> Band rahega (Karam default)
+	//   "visibleInWorkspace"   -> Sirf folder/workspace khulne pe dikhega
+	//   "visible"              -> Hamesha dikhega
+	//   "maximizedInWorkspace" -> Workspace me full-width
+	//   "maximized"            -> Hamesha full-width
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
+
+	// Use: Empty editor ke watermark pe shortcut tips text hide karta hai (pure K watermark dikhta hai).
+	// Allowed values: true | false (Karam default: false)
+	"workbench.tips.enabled": false,
+
+	// Use: Karam khulne pe kaunsa tab/page dikhe.
+	// Allowed values:
+	//   "none"                       -> Khaali clean editor + Karam watermark (Karam default)
+	//   "welcomePage"                -> Welcome / Getting Started page
+	//   "readme"                     -> Project ki README file
+	//   "newUntitledFile"            -> Nayi khaali file
+	//   "welcomePageInEmptyWorkbench"-> Sirf empty window me Welcome
+	//   "terminal"                   -> Seedha terminal khule
+	"workbench.startupEditor": "none",
+
+	// Use: Koi bhi naya extension install karne pe uska walkthrough popup na khule.
+	// Allowed values: true | false (Karam default: false)
+	"workbench.welcomePage.walkthroughs.openOnInstall": false,
+
+	// -------------------------------------------------------------------------
+	// 4. Clean & Productive Editing
+	// -------------------------------------------------------------------------
+
+	// Use: File pe single-click karne se tab "preview" (italic) na bane — har file apna pakka tab khole.
+	// Allowed values: true | false (Karam default: false)
+	"workbench.editor.enablePreview": false,
+
+	// Use: Editor ke right side ka minimap hide karke coding space bada rakhta hai.
+	// Allowed values: true | false (Karam default: false)
+	"editor.minimap.enabled": false,
+
+	// Use: File ki last line ke neeche faltu khaali scroll area band.
+	// Allowed values: true | false (Karam default: false)
+	"editor.scrollBeyondLastLine": false,
+
+	// Use: Editor me smooth scrolling animation on.
+	// Allowed values: true | false (Karam default: true)
+	"editor.smoothScrolling": true,
+
+	// Use: File save karte waqt har line ke end ki extra trailing spaces automatically saaf kar de.
+	// Allowed values: true | false (Karam default: true)
+	"files.trimTrailingWhitespace": true,
+
+	// -------------------------------------------------------------------------
+	// 5. Privacy / Telemetry
+	// -------------------------------------------------------------------------
+
+	// Use: Usage data, error telemetry aur crash reports bhejne ka level.
+	// Allowed values:
+	//   "off"   -> Sab band (Karam default)
+	//   "crash" -> Sirf OS crash reports
+	//   "error" -> Errors + crash reports
+	//   "all"   -> Sab usage + error + crash data
+	"telemetry.telemetryLevel": "off"
+}
