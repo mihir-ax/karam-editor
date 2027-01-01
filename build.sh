@@ -77,8 +77,8 @@ case "${MODE}" in
 		pnpm run gulp vscode-linux-x64-prepare-rpm
 		if [[ -d "${ROOT}/local-assets/fonts" ]]; then
 			echo "==> Bundling local fonts into RPM..."
-			mkdir -p "${VSCODE_DIR}/.build/linux/rpm/x86_64/BUILD/usr/share/fonts/karam"
-			cp -f "${ROOT}/local-assets/fonts/"* "${VSCODE_DIR}/.build/linux/rpm/x86_64/BUILD/usr/share/fonts/karam/"
+			mkdir -p "${VSCODE_DIR}/.build/linux/rpm/x86_64/rpmbuild/BUILD/usr/share/fonts/karam"
+			cp -f "${ROOT}/local-assets/fonts/"* "${VSCODE_DIR}/.build/linux/rpm/x86_64/rpmbuild/BUILD/usr/share/fonts/karam/"
 		fi
 		echo "==> Packaging RPM..."
 		pnpm run gulp vscode-linux-x64-build-rpm
